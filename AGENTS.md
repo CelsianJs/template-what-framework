@@ -1,10 +1,23 @@
-# Starter authoring contract
+# Working on this app
 
-- User-facing components and entrypoints use JSX/TSX, never hand-written `h()` calls.
-- Keep this starter minimal and useful: no new runtime UI dependencies, external
-  font downloads, decorative images, or marketing sections by default.
-- Preserve keyboard access, visible focus, semantic HTML, and mobile layouts.
-- Run `npm ci` and `npm run check`; browser-test the production preview, including
-  increment, decrement, reset, and a narrow viewport, before shipping changes.
-- This is a client-rendered What starter. Do not claim SSR or automatic file routing.
-- Keep What independently usable. Do not add Platform-specific runtime coupling.
+A [What Framework](https://whatfw.com) 0.17 app that runs in the browser: Vite and
+`what-compiler` build it to static files. What looks like React and works differently. Read
+`node_modules/what-framework/skills/what/SKILL.md` before you write components.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | The app with live updates |
+| `npm run typecheck` | Type errors, without a build |
+| `npm test` | Builds the app, then runs `test/` on the result |
+| `npm run build` | Writes `dist/` |
+
+## Rules that are easy to get wrong
+
+- A component runs once. Signals change the page, not a new render.
+- Read a signal by calling it: `count()`. Write it with `count(5)` or `count((n) => n + 1)`.
+- Items of a list need a stable `key`.
+- Write JSX, not `h()` calls.
+- `src/pages/` is only a folder. A new file there is not a new address.
+- There is no server: no secrets in this code, and data comes from an API you call with `fetch`.
